@@ -25,11 +25,20 @@ def prepare(version):
             raise ValueError(f"The immutable tag {tag} has a different package version.")
         subprocess.run(["git", "checkout", "--detach", tag], check=True)
     else:
+        readme = Path("README.md")
+        updated_readme, replacements = re.subn(
+            r"com\.composables:composeunstyled-platformtheme:[0-9]+\.[0-9]+\.[0-9]+",
+            f"com.composables:composeunstyled-platformtheme:{version}",
+            readme.read_text(),
+        )
+        if replacements == 0:
+            raise ValueError("The README is missing the platform-theme installation dependency.")
         subprocess.run(
             ["kpm", "version", version, "--no-git-tag-version", "--allow-same-version"],
             check=True,
         )
-        subprocess.run(["git", "add", "package.yml"], check=True)
+        readme.write_text(updated_readme)
+        subprocess.run(["git", "add", "package.yml", "README.md"], check=True)
         subprocess.run(["git", "commit", "--allow-empty", "-m", f"Release {version}"], check=True)
         subprocess.run(["git", "tag", "-a", tag, "-m", f"Release {version}"], check=True)
 

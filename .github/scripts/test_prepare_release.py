@@ -17,7 +17,11 @@ class PrepareReleaseTest(unittest.TestCase):
         self.run_command("git", "config", "user.name", "Release Test")
         self.run_command("git", "config", "user.email", "release@example.com")
         (self.root / "package.yml").write_text("name: test\nversion: 2.10.1\n")
-        self.run_command("git", "add", "package.yml")
+        (self.root / "README.md").write_text(
+            'implementation("com.composables:composeunstyled-platformtheme:2.10.1")\n'
+            'implementation("com.example:other:1.0.0")\n'
+        )
+        self.run_command("git", "add", "package.yml", "README.md")
         self.run_command("git", "commit", "-m", "Initial package")
 
     def run_command(self, *args, check=True):
@@ -46,6 +50,12 @@ class PrepareReleaseTest(unittest.TestCase):
     def test_release_tag_is_annotated(self):
         self.assertEqual(self.prepare("2.10.2").returncode, 0)
         self.assertEqual(self.run_command("git", "cat-file", "-t", "v2.10.2").stdout.strip(), "tag")
+
+    def test_release_commit_updates_only_platform_theme_installation_version(self):
+        self.assertEqual(self.prepare("2.10.2").returncode, 0)
+        readme = self.run_command("git", "show", "v2.10.2:README.md").stdout
+        self.assertIn("com.composables:composeunstyled-platformtheme:2.10.2", readme)
+        self.assertIn("com.example:other:1.0.0", readme)
 
     def test_prepared_but_untagged_version_can_be_released(self):
         self.assertEqual(self.prepare("2.10.1").returncode, 0)
