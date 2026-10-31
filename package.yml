@@ -1,0 +1,33 @@
+name: Compose Unstyled Platform Theme
+description: Theme with native look and feel for Compose Multiplatform.
+version: 2.10.1
+
+dependencies:
+  common:
+    api:
+      - com.composables:composeunstyled-theming:2.10.1
+    implementation:
+      - org.jetbrains.compose.foundation:foundation:1.12.0
+      - org.jetbrains.compose.components:components-resources:1.12.0
+      - com.composables:composeunstyled-colored-indication:2.10.1
+  android:
+    - com.composables:ripple-indication:1.1.0
+
+publishing:
+  groupId: com.composables
+  artifactId: composeunstyled-platformtheme
+  url: https://github.com/composablehorizons/compose-platform-themes
+  licenses:
+    - name: MIT License
+      url: https://github.com/composablehorizons/compose-platform-themes/blob/main/LICENSE
+  developers:
+    - id: composablehorizons
+      name: Composable Horizons
+      email: alex@composables.com
+  scm:
+    connection: scm:git:https://github.com/composablehorizons/compose-platform-themes.git
+    developerConnection: scm:git:ssh://git@github.com/composablehorizons/compose-platform-themes.git
+    url: https://github.com/composablehorizons/compose-platform-themes
+  issueManagement:
+    system: GitHub Issues
+    url: https://github.com/composablehorizons/compose-platform-themes/issues
